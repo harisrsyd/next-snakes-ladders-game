@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: var(--font-baloo-2), cursive;
+  --font-body: var(--font-comic-neue), cursive;
+
+  --color-primary: #4F46E5;
+  --color-primary-light: #818CF8;
+  --color-cta: #F97316;
+  --color-bg: #EEF2FF;
+  --color-text: #1E1B4B;
+  --color-border: #C7D2FE;
+
+  --color-board-1: #ffffff;
+  --color-board-2: #f0f4ff;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply font-body bg-bg text-text;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold;
+  }
+}
+
+@layer components {
+  .btn-playful {
+    @apply px-6 py-3 rounded-2xl font-bold transition-all duration-200 active:scale-95 shadow-md hover:shadow-lg cursor-pointer flex items-center justify-center gap-2;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-2xl font-bold transition-all duration-200 active:scale-95 shadow-md hover:shadow-lg cursor-pointer flex items-center justify-center gap-2 bg-primary text-white hover:bg-primary-light;
+  }
+
+  .btn-cta {
+    @apply px-6 py-3 rounded-2xl font-bold transition-all duration-200 active:scale-95 shadow-md hover:shadow-lg cursor-pointer flex items-center justify-center gap-2 bg-cta text-white hover:opacity-90;
+  }
+
+  .card-playful {
+    @apply bg-white rounded-3xl p-6 shadow-xl border border-border;
+  }
+}
+
+/* Custom Board Styles */
+.game-square {
+  @apply relative aspect-square flex items-center justify-center rounded-xl border-2 border-border/30 transition-all duration-300;
+}
+
+.game-square-number {
+  @apply absolute top-1 left-1.5 text-[10px] font-bold opacity-30;
+}
